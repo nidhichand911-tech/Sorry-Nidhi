@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry Nidhi ❤️</title>
+
+<style>
+body{margin:0;font-family:Arial;color:white;text-align:center;overflow:hidden;}
+
+.bg{
+position:fixed;width:100%;height:100%;
+background:url('https://lh3.googleusercontent.com/d/1QPv5ZDPeAuX0sXB0PwVa54cbJgTFyq62') no-repeat center/cover;
+z-index:-2;
+}
+
+.overlay{
+position:fixed;width:100%;height:100%;
+background:rgba(0,0,0,0.5);
+z-index:-1;
+}
+
+.box{
+position:absolute;top:50%;left:50%;
+transform:translate(-50%,-50%);
+width:90%;
+}
+
+h1{color:#ff4d6d;}
+
+#text{font-size:18px;line-height:1.6;}
+
+button{
+margin-top:20px;padding:12px 25px;
+background:#ff4d6d;border:none;color:white;border-radius:20px;
+}
+
+.heart{
+position:absolute;color:#ff4d6d;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:0;}
+50%{opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<div class="box">
+<h1>I'm Sorry, Nidhi ❤️</h1>
+<div id="text"></div>
+<button onclick="f()">Tap if you forgive me 💔</button>
+</div>
+
+<script>
+const msg=`Nidhi...
+
+Baby, mujhe pata hai maine bahut badi galti ki hai.
+
+Tumne hamesha mera saath diya,
+aur maine tumhe hurt kiya.
+
+Main genuinely sorry hoon.
+
+Main sirf sorry nahi bol raha,
+main change hona chahta hoon.
+
+Nidhi baby... tum mere liye sab kuch ho.
+
+Please ek chance de do...
+
+I’m really sorry ❤️`;
+
+let i=0;
+function type(){
+if(i<msg.length){
+document.getElementById("text").innerHTML+=msg.charAt(i);
+i++;
+setTimeout(type,30);
+}}
+type();
+
+setInterval(()=>{
+const h=document.createElement("div");
+h.className="heart";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(10+Math.random()*20)+"px";
+h.innerHTML="❤️";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},500);
+
+function f(){
+alert("Thank you for giving me another chance ❤️");
+}
+</script>
+
+</body>
+</html>
